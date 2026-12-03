@@ -1,7 +1,9 @@
 import type { Query, Mutation } from '@tanstack/vue-query'
+import { toRaw } from 'vue'
 
 export type SortDirection = 'asc' | 'desc'
 export type SortField = 'status' | 'key' | 'date'
+export type QueryStatus = 'fetching' | 'inactive' | 'paused' | 'stale' | 'fresh'
 
 const queryStatusRank: Record<string, number> = {
   fetching: 0,
@@ -37,6 +39,15 @@ function getQueryKeyString(query: Query) {
 
 function getMutationKeyString(mutation: Mutation) {
   return mutation.options.mutationKey?.toString().toLowerCase() || ''
+}
+
+export function filterQueries(queries: Query[], search: string, status: QueryStatus | null) {
+  const searchKey = search.toLowerCase()
+
+  return queries.filter(query =>
+    getQueryKeyString(query).includes(searchKey)
+    && (status === null || getQueryStatusLabel(query) === status),
+  )
 }
 
 export function sortQueries(queries: Query[], field: SortField, direction: SortDirection) {
@@ -111,7 +122,7 @@ export function sortMutations(mutations: Mutation[], field: SortField, direction
     .map(item => item.mutation)
 }
 
-export function getQueryStatusLabel(query: Query) {
+export function getQueryStatusLabel(query: Query): QueryStatus {
   return query.state.fetchStatus === 'fetching'
     ? 'fetching'
     : query.observers.length < 1

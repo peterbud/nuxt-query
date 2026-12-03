@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { Query, QueryCacheNotifyEvent, Mutation, MutationCacheNotifyEvent } from '@tanstack/vue-query'
+import type { Ref } from 'vue'
 import { useHostQueryClient } from '../utils/useHostQueryClient'
 import {
+  filterQueries,
   getMutationBackgroundColor,
   getMutationStatusLabel,
   getQueryBackgroundColor,
@@ -9,12 +11,13 @@ import {
   sortMutations,
   sortQueries,
 } from '../utils/utils'
-import type { SortDirection, SortField } from '../utils/utils'
+import type { QueryStatus, SortDirection, SortField } from '../utils/utils'
 import 'splitpanes/dist/splitpanes.css'
 
 const activeView = ref('query') // 'query' or 'mutation'
 const searchString = ref('')
-const queries = ref(new Array<Query>())
+const selectedStatus = ref<QueryStatus | null>(null)
+const queries: Ref<Query[]> = ref([])
 const selectedQuery = ref<Query | null>(null)
 const mutations = ref(new Array<Mutation>())
 const selectedMutation = ref<Mutation | null>(null)
@@ -28,15 +31,9 @@ const { queryClient, connectionMessage } = useHostQueryClient()
 const queryCache = computed(() => queryClient.value?.getQueryCache())
 const mutationCache = computed(() => queryClient.value?.getMutationCache())
 const filteredQueries = computed(() => {
-  const filtered = !queries.value
-    ? [] as Query[]
-    : !searchString.value
-        ? queries.value
-        : queries.value.filter((query) => {
-            return query.queryKey.toString().toLowerCase().includes(searchString.value.toLowerCase())
-          })
+  const filtered = filterQueries(queries.value, searchString.value, selectedStatus.value)
 
-  return sortQueries(filtered as unknown as Query[], querySortField.value, querySortDirection.value)
+  return sortQueries(filtered, querySortField.value, querySortDirection.value)
 })
 const filteredMutations = computed(() => {
   const filtered = !mutations.value
@@ -274,7 +271,8 @@ function handleRestoreTriggerLoading(query: Query) {
 
     <QueryCacheSummary
       v-if="activeView === 'query'"
-      :queries="queries as unknown as Query[]"
+      v-model:selected-status="selectedStatus"
+      :queries="queries"
     />
     <MutationCacheSummary
       v-else

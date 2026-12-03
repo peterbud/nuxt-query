@@ -2,11 +2,15 @@
 import { computed } from 'vue'
 import type { Query } from '@tanstack/vue-query'
 import { getQueryBackgroundColor, getQueryStatusLabel } from '../utils/utils'
-
-type QueryStatus = 'fetching' | 'inactive' | 'paused' | 'stale' | 'fresh'
+import type { QueryStatus } from '../utils/utils'
 
 const props = defineProps<{
   queries: Query[]
+  selectedStatus: QueryStatus | null
+}>()
+
+const emit = defineEmits<{
+  'update:selectedStatus': [status: QueryStatus | null]
 }>()
 
 const statusOrder: Array<{ key: QueryStatus, label: string }> = [
@@ -27,7 +31,7 @@ const fallbackColors: Record<QueryStatus, string> = {
 
 const statusCounts = computed<Record<QueryStatus, number>>(() => {
   return props.queries.reduce((acc, query) => {
-    const status = getQueryStatusLabel(query) as QueryStatus
+    const status = getQueryStatusLabel(query)
     acc[status] += 1
     return acc
   }, {
@@ -50,11 +54,13 @@ function getStatusColor(status: QueryStatus) {
     class="flex flex-wrap gap-2 p-2"
     :style="{ 'border-bottom': '1px solid var(--nq-border-strong)' }"
   >
-    <div
+    <button
       v-for="status in statusOrder"
       :key="status.key"
-      class="inline-flex items-center gap-2 rounded px-2 py-2 text-xs"
-      :style="{ 'background-color': 'var(--nq-surface-muted)' }"
+      type="button"
+      class="query-status-pill inline-flex items-center gap-2 rounded px-2 py-2 text-xs"
+      :aria-pressed="selectedStatus === status.key"
+      @click="emit('update:selectedStatus', selectedStatus === status.key ? null : status.key)"
     >
       <span
         :style="{
@@ -69,6 +75,30 @@ function getStatusColor(status: QueryStatus) {
         class="font-mono"
         :style="{ color: 'var(--nq-text-muted)' }"
       >{{ statusCounts[status.key] }}</span>
-    </div>
+    </button>
   </div>
 </template>
+
+<style scoped>
+.query-status-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--nq-surface-muted);
+  color: inherit;
+  cursor: pointer;
+}
+
+.query-status-pill:hover,
+.query-status-pill[aria-pressed="true"] {
+  background: var(--nq-surface-hover);
+}
+
+.query-status-pill[aria-pressed="true"] {
+  border-color: var(--nq-accent);
+}
+
+.query-status-pill:focus-visible {
+  outline: 2px solid var(--nq-accent);
+  outline-offset: 2px;
+}
+</style>
