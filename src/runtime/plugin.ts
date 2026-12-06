@@ -9,7 +9,7 @@ export default defineNuxtPlugin({
 
   async setup(nuxtApp) {
     const { data: vueQueryState } = useNuxtData<DehydratedState>(vueQueryStateKey)
-    const queryClientOptions = useRuntimeConfig().public.nuxtQuery?.queryClientOptions
+    const { queryClientOptions, releaseClientAfterRender } = useRuntimeConfig().public.nuxtQuery ?? {}
     let queryClient: QueryClient | undefined
     let options: VueQueryPluginOptions | undefined
 
@@ -37,6 +37,9 @@ export default defineNuxtPlugin({
     if (import.meta.server) {
       nuxtApp.hooks.hook('app:rendered', () => {
         vueQueryState.value = dehydrate(queryClient!)
+        // Finite gcTime timers would otherwise keep the whole request's cache alive
+        if (releaseClientAfterRender !== false)
+          queryClient!.clear()
       })
     }
 

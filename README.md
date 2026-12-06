@@ -55,6 +55,13 @@ export default defineNuxtConfig({
     devtools: true,
 
     /**
+     * Clear the server QueryClient after the SSR payload is dehydrated,
+     * so finite `gcTime` timers do not keep request caches in memory
+     * Default: `true`
+     */
+    releaseClientAfterRender: true,
+
+    /**
      * These are the same options as the QueryClient 
      * from @tanstack/vue-query, which will be passed 
      * to the QueryClient constructor
@@ -131,6 +138,8 @@ export default defineNuxtPlugin({
 Await server queries with `onServerPrefetch(suspense)` or `await queryClient.prefetchQuery()`. The module dehydrates the query cache after rendering and hydrates it in the browser before components mount. Queries that finish after rendering are not guaranteed to be included.
 
 Each server request gets its own QueryClient. Custom clients supplied through `nuxt-query:configure` must also be created per request.
+
+After dehydrating, the module calls `queryClient.clear()` on the server (including for custom clients), so the request's cache can be garbage collected. Without this, a finite `gcTime` leaves a timer per query that keeps the whole cache in memory until it fires. On the server `gcTime` defaults to `Infinity`, so no timers exist unless you set one. Set `releaseClientAfterRender: false` if code running after `app:rendered` needs to read the server cache.
 
 Nuxt handles payload transport and prefetching. For routes with extracted payloads, the module also hydrates the destination cache on successful navigation. With `experimental.payloadExtraction`:
 

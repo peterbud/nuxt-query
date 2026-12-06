@@ -20,6 +20,7 @@ export interface ModuleOptions {
   autoImports: VueQueryComposables[] | boolean
   devtools: boolean
   queryClientOptions: QueryClientConfig | undefined
+  releaseClientAfterRender: boolean
 }
 
 declare module '@nuxt/schema' {
@@ -60,6 +61,7 @@ export default defineNuxtModule<ModuleOptions>({
   defaults: {
     autoImports: false,
     devtools: true,
+    releaseClientAfterRender: true,
   },
 
   setup(options, nuxt) {
@@ -68,6 +70,7 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.runtimeConfig.public.nuxtQuery,
       {
         queryClientOptions: { ...options.queryClientOptions },
+        releaseClientAfterRender: options.releaseClientAfterRender,
       },
     )
 
