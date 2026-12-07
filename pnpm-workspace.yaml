@@ -16,33 +16,33 @@ overrides:
 
 catalog:
   "@nuxt/devtools": ^4.1.0
-  "@nuxt/devtools-kit": ^4.1.0
+  "@nuxt/devtools-kit": ^4.3.0
   "@nuxt/eslint-config": ^1.17.0
-  "@nuxt/kit": ^4.6.4
+  "@nuxt/kit": ^4.7.1
   "@nuxt/module-builder": ^1.0.4
-  "@nuxt/schema": ^4.6.4
+  "@nuxt/schema": ^4.7.1
   "@nuxt/test-utils": ^4.4.0
-  "@tanstack/vue-query": ^5.107.1
-  "@types/node": ^25.9.9
-  "@vitejs/devtools-kit": ^0.8.0
+  "@tanstack/vue-query": ^5.108.5
+  "@types/node": ^25.9.12
+  "@vitejs/devtools-kit": ^0.8.3
   "@unocss/nuxt": 66.13.0
   "@unocss/preset-icons": 66.13.0
   "@iconify-json/carbon": 1.2.30
   changelogen: ^0.6.2
-  concurrently: ^10.0.7
+  concurrently: ^10.1.0
   defu: ^6.1.7
-  eslint: ^10.14.0
-  nuxt: ^4.6.4
+  eslint: ^10.16.0
+  nuxt: ^4.7.1
   pkg-types: ^2.4.0
   sirv: ^3.0.2
   splitpanes: ^4.0.4
   typescript: ~6.0.3
   vitest: ^4.1.12
-  vue: ^3.5.45
+  vue: ^3.5.47
   vue-json-pretty: ^2.5.0
   vue-router: ^5.0.2
-  vue-tsc: ^3.3.14
-  playwright-core: ^1.65.0
+  vue-tsc: ^3.4.0
+  playwright-core: ^1.65.2
 
 minimumReleaseAgeExclude:
   - nuxt
