@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.0.0-beta.3
+
+[compare changes](https://github.com/peterbud/nuxt-query/compare/v2.0.0-beta.2...v2.0.0-beta.3)
+
+### 🚀 Enhancements
+
+- Implement query status filtering ([bd57efd](https://github.com/peterbud/nuxt-query/commit/bd57efd))
+- Add releaseClientAfterRender option to manage server query cache lifecycle ([0967f63](https://github.com/peterbud/nuxt-query/commit/0967f63))
+
+### 🏡 Chore
+
+- Update dependencies ([785c771](https://github.com/peterbud/nuxt-query/commit/785c771))
+
+### ❤️ Contributors
+
+- Peter Budai <peterbudai@hotmail.com>
+
 ## v2.0.0-beta.2
 
 ### ⚠️ Breaking Changes
