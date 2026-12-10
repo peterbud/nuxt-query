@@ -24,9 +24,9 @@ catalog:
   "@nuxt/test-utils": ^4.4.0
   "@tanstack/vue-query": ^5.108.5
   "@types/node": ^25.9.12
-  "@vitejs/devtools-kit": ^0.8.3
-  "@unocss/nuxt": 66.13.0
-  "@unocss/preset-icons": 66.13.0
+  "@vitejs/devtools-kit": ^0.9.0
+  "@unocss/nuxt": 66.14.0
+  "@unocss/preset-icons": 66.14.0
   "@iconify-json/carbon": 1.2.30
   changelogen: ^0.6.2
   concurrently: ^10.1.0
