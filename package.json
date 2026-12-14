@@ -79,5 +79,5 @@
     "vue": "catalog:",
     "vue-tsc": "catalog:"
   },
-  "packageManager": "pnpm@11.29.0"
+  "packageManager": "pnpm@11.29.1"
 }
