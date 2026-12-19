@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.14.0
+
+1.14.0 is the next minor release.
+
+[compare changes](https://github.com/peterbud/nuxt-query/compare/v1.13.0...v1.14.0)
+
+### 🚀 Enhancements
+
+- Add releaseClientAfterRender option to manage server query cache lifecycle ([7103b39](https://github.com/peterbud/nuxt-query/commit/7103b39))
+
+### 🩹 Fixes
+
+- Ensure CI triggers on push and pull request for 1.x branch ([1d9ff06](https://github.com/peterbud/nuxt-query/commit/1d9ff06))
+
+### ❤️ Contributors
+
+- Peter Budai <peterbudai@hotmail.com>
+
 ## v1.13.0
 
 1.13.0 is the next minor release.
